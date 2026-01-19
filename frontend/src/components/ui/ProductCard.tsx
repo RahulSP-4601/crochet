@@ -26,6 +26,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
       {/* Clickable Image Area */}
       <button
+        type="button"
         onClick={() => openPreview(product)}
         className="relative aspect-4/3 overflow-hidden bg-cream group w-full cursor-pointer"
       >
@@ -47,6 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="p-6">
         {/* Clickable Title */}
         <button
+          type="button"
           onClick={() => openPreview(product)}
           className="text-left w-full hover:text-yarn-lavender transition-colors"
         >

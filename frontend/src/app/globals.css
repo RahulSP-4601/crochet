@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Base colors */
+  --color-ivory: #FFFFF8;
+  --color-cream: #FFFDF5;
+  --color-pearl: #FAFAF8;
+
+  /* Text colors */
+  --color-charcoal: #2D2D2D;
+  --color-slate: #4A4A4A;
+  --color-muted: #6B6B6B;
+
+  /* Yarn rainbow accents (soft, muted) */
+  --color-yarn-rose: #F8B4B4;
+  --color-yarn-coral: #FBBF8E;
+  --color-yarn-gold: #FDE68A;
+  --color-yarn-sage: #A7F3D0;
+  --color-yarn-sky: #93C5FD;
+  --color-yarn-lavender: #C4B5FD;
+  --color-yarn-blush: #FBCFE8;
+
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blob: blob 20s ease-in-out infinite;
+  --animate-gradient: gradient-shift 8s ease infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+:root {
+  --background: #FFFFF8;
+  --foreground: #2D2D2D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #F8B4B4, #C4B5FD);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #f09090, #a896e0);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(200, 181, 253, 0.3);
+}

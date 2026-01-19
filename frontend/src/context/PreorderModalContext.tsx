@@ -5,7 +5,8 @@ import { createContext, useContext, useState, useEffect, ReactNode, useCallback 
 interface PreorderModalContextType {
   isOpen: boolean;
   selectedProductId: string | null;
-  openCount: number;
+  /** Cumulative count of times modal has been opened - used as key for form reset */
+  totalOpens: number;
   openModal: (productId?: string) => void;
   closeModal: () => void;
 }
@@ -15,7 +16,7 @@ const PreorderModalContext = createContext<PreorderModalContextType | undefined>
 export function PreorderModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
-  const [openCount, setOpenCount] = useState(0);
+  const [totalOpens, setTotalOpens] = useState(0);
 
   // Cleanup body scroll lock on unmount
   useEffect(() => {
@@ -27,7 +28,7 @@ export function PreorderModalProvider({ children }: { children: ReactNode }) {
   const openModal = useCallback((productId?: string) => {
     setSelectedProductId(productId || null);
     setIsOpen(true);
-    setOpenCount(c => c + 1);
+    setTotalOpens(c => c + 1);
     document.body.style.overflow = 'hidden';
   }, []);
 
@@ -38,7 +39,7 @@ export function PreorderModalProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <PreorderModalContext.Provider value={{ isOpen, selectedProductId, openCount, openModal, closeModal }}>
+    <PreorderModalContext.Provider value={{ isOpen, selectedProductId, totalOpens, openModal, closeModal }}>
       {children}
     </PreorderModalContext.Provider>
   );

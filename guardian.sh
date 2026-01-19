@@ -55,7 +55,7 @@ check_typescript() {
     print_header "TypeScript Type Checking"
 
     if [ -d "frontend" ]; then
-        cd frontend
+        cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         if npx tsc --noEmit 2>&1; then
             print_success "TypeScript: No type errors"
@@ -63,7 +63,7 @@ check_typescript() {
             print_error "TypeScript: Type errors found"
         fi
 
-        cd ..
+        cd .. || return 1
     fi
 }
 
@@ -71,7 +71,7 @@ check_eslint() {
     print_header "ESLint Checks"
 
     if [ -d "frontend" ]; then
-        cd frontend
+        cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         if npm run lint 2>&1; then
             print_success "ESLint: No linting errors"
@@ -79,7 +79,7 @@ check_eslint() {
             print_error "ESLint: Linting errors found"
         fi
 
-        cd ..
+        cd .. || return 1
     fi
 }
 
@@ -231,7 +231,7 @@ check_build() {
     print_header "Build Verification"
 
     if [ -d "frontend" ]; then
-        cd frontend
+        cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         print_info "Running Next.js build..."
         if npm run build > /dev/null 2>&1; then
@@ -240,7 +240,7 @@ check_build() {
             print_error "Frontend build failed"
         fi
 
-        cd ..
+        cd .. || return 1
     fi
 }
 
@@ -345,13 +345,13 @@ check_imports_unused() {
     print_header "Unused Imports Check (via TypeScript)"
 
     if [ -d "frontend" ]; then
-        cd frontend
+        cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         # TypeScript with noUnusedLocals would catch this
         # For now, rely on ESLint
         print_info "Unused imports checked via ESLint"
 
-        cd ..
+        cd .. || return 1
     fi
 }
 

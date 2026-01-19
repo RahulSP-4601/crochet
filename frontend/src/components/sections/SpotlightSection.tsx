@@ -13,10 +13,10 @@ interface SpotlightSectionProps {
 export default function SpotlightSection({ product, reversed = false }: SpotlightSectionProps) {
   const { openModal } = usePreorderModal();
 
-  const formatPrice = (price: number) => {
+  const formatPrice = (price: number, currency: string = 'INR') => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'INR',
+      currency,
       maximumFractionDigits: 0
     }).format(price);
   };
@@ -77,7 +77,7 @@ export default function SpotlightSection({ product, reversed = false }: Spotligh
             <div className="flex flex-wrap items-center gap-6">
               <div>
                 <p className="text-sm text-muted mb-1">Price</p>
-                <p className="font-serif text-3xl text-charcoal">{formatPrice(product.price)}</p>
+                <p className="font-serif text-3xl text-charcoal">{formatPrice(product.price, product.currency)}</p>
               </div>
               <Button variant="primary" size="lg" onClick={() => openModal(product.id)}>
                 Pre-order Now

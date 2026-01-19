@@ -228,7 +228,7 @@ function PreorderForm({
 }
 
 export default function PreorderModal() {
-  const { isOpen, selectedProductId, openCount, closeModal } = usePreorderModal();
+  const { isOpen, selectedProductId, totalOpens, closeModal } = usePreorderModal();
   const [successData, setSuccessData] = useState<{ productId: string; quantity: number } | null>(null);
 
   // Escape key handler
@@ -342,7 +342,7 @@ export default function PreorderModal() {
                 </div>
 
                 <PreorderForm
-                  key={openCount}
+                  key={totalOpens}
                   selectedProductId={selectedProductId}
                   onSuccess={handleSuccess}
                 />

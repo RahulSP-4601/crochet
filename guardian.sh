@@ -58,8 +58,14 @@ check_typescript() {
         cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         local tsc_output
-        tsc_output=$(npx tsc --noEmit 2>&1)
-        if [ $? -eq 0 ]; then
+        local tmp
+        tmp=$(mktemp)
+        npx tsc --noEmit >"$tmp" 2>&1
+        local status=$?
+        tsc_output=$(cat "$tmp")
+        rm -f "$tmp"
+
+        if [ $status -eq 0 ]; then
             print_success "TypeScript: No type errors"
         else
             print_error "TypeScript: Type errors found"
@@ -238,8 +244,7 @@ check_build() {
 
         print_info "Running Next.js build..."
         local build_output
-        build_output=$(npm run build 2>&1)
-        if [ $? -eq 0 ]; then
+        if build_output=$(npm run build 2>&1); then
             print_success "Frontend build successful"
         else
             print_error "Frontend build failed"

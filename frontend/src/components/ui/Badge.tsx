@@ -11,7 +11,7 @@ interface BadgeProps {
 export default function Badge({ children, variant = 'default', className = '' }: BadgeProps) {
   const variants = {
     default: 'bg-yarn-lavender/20 text-charcoal border border-yarn-lavender/30',
-    gradient: 'bg-linear-to-r from-yarn-rose/20 via-yarn-gold/20 to-yarn-lavender/20 text-charcoal border border-yarn-lavender/20'
+    gradient: 'bg-gradient-to-r from-yarn-rose/20 via-yarn-gold/20 to-yarn-lavender/20 text-charcoal border border-yarn-lavender/20'
   };
 
   return (

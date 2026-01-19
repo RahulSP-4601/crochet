@@ -302,7 +302,7 @@ export default function PreorderModal() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', duration: 0.5 }}
-                  className="w-20 h-20 rounded-full bg-linear-to-r from-yarn-sage to-yarn-sky mx-auto mb-6 flex items-center justify-center"
+                  className="w-20 h-20 rounded-full bg-gradient-to-r from-yarn-sage to-yarn-sky mx-auto mb-6 flex items-center justify-center"
                 >
                   <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />

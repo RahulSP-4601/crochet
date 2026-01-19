@@ -57,10 +57,13 @@ check_typescript() {
     if [ -d "frontend" ]; then
         cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
-        if npx tsc --noEmit 2>&1; then
+        local tsc_output
+        tsc_output=$(npx tsc --noEmit 2>&1)
+        if [ $? -eq 0 ]; then
             print_success "TypeScript: No type errors"
         else
             print_error "TypeScript: Type errors found"
+            echo "$tsc_output"
         fi
 
         cd .. || return 1
@@ -234,10 +237,13 @@ check_build() {
         cd frontend || { print_error "Failed to enter frontend directory"; return 1; }
 
         print_info "Running Next.js build..."
-        if npm run build > /dev/null 2>&1; then
+        local build_output
+        build_output=$(npm run build 2>&1)
+        if [ $? -eq 0 ]; then
             print_success "Frontend build successful"
         else
             print_error "Frontend build failed"
+            echo "$build_output"
         fi
 
         cd .. || return 1

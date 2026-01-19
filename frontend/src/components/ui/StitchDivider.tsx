@@ -1,10 +1,14 @@
 'use client';
 
+import { useId } from 'react';
+
 interface StitchDividerProps {
   className?: string;
 }
 
 export default function StitchDivider({ className = '' }: StitchDividerProps) {
+  const gradientId = useId();
+
   return (
     <div className={`w-full py-8 flex items-center justify-center overflow-hidden ${className}`}>
       <svg
@@ -13,7 +17,7 @@ export default function StitchDivider({ className = '' }: StitchDividerProps) {
         fill="none"
       >
         <defs>
-          <linearGradient id="stitch-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#F8B4B4" />
             <stop offset="20%" stopColor="#FBBF8E" />
             <stop offset="40%" stopColor="#FDE68A" />
@@ -24,7 +28,7 @@ export default function StitchDivider({ className = '' }: StitchDividerProps) {
         </defs>
         <path
           d="M0 12 Q30 2 60 12 T120 12 T180 12 T240 12 T300 12 T360 12 T420 12 T480 12 T540 12 T600 12"
-          stroke="url(#stitch-gradient)"
+          stroke={`url(#${gradientId})`}
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"

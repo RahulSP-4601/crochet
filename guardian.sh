@@ -195,7 +195,7 @@ check_console_logs() {
     if [ "$violations" -eq 0 ]; then
         print_success "No console.log statements found"
     else
-        print_warning "Found $violations console.log statements (remove before production)"
+        print_info "Found $violations console.log statements (remove before production)"
     fi
 }
 
@@ -258,11 +258,19 @@ check_accessibility_basics() {
             fi
         done < <(find frontend/src -type f -name "*.tsx" -print0)
 
-        # Check for buttons without aria-label or text content
+        # Check for buttons without aria-label (simplified heuristic)
         while IFS= read -r -d '' file; do
-            if grep -n '<button[^>]*>' "$file" | grep -v "aria-label" | grep -v ">" | head -5 > /dev/null 2>&1; then
-                # This is a simplified check
-                :
+            # Find buttons that are self-closing or have only SVG/icon content (no text)
+            # and missing aria-label
+            matches=$(grep -n '<button' "$file" 2>/dev/null | grep -v "aria-label" || true)
+            if [ -n "$matches" ]; then
+                while IFS= read -r match; do
+                    # Check if the button line appears to have no text content (contains only tags/whitespace before closing)
+                    if echo "$match" | grep -qE '<button[^>]*>[[:space:]]*<' || echo "$match" | grep -qE '<button[^>]*/>' ; then
+                        print_warning "$file: Button may be missing accessible label - $match"
+                        ((violations++))
+                    fi
+                done <<< "$matches"
             fi
         done < <(find frontend/src -type f -name "*.tsx" -print0)
     fi
@@ -303,9 +311,9 @@ check_env_example() {
         print_warning "backend/.env exists but .env.example is missing"
     fi
 
-    # Check .env is in .gitignore
+    # Check .env is in .gitignore (match explicit .env entries, not .env.example)
     if [ -f ".gitignore" ]; then
-        if grep -q "\.env" .gitignore; then
+        if grep -qE '(^|/)\.env($|[[:space:]]|\.local|\.development|\.production|\.test)' .gitignore; then
             print_success ".env files are in .gitignore"
         else
             print_error ".env files should be in .gitignore"

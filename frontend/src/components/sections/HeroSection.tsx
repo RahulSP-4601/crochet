@@ -35,10 +35,6 @@ export default function HeroSection() {
     element?.scrollIntoView({ behavior: "smooth" });
   };
 
-  if (!heroProduct) {
-    return null;
-  }
-
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-ivory pt-20">
       {/* Background Gradient Blobs - reduced to 2 for performance */}
